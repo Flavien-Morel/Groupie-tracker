@@ -1,0 +1,186 @@
+/* Styles globaux */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+  background-color: #f0f8ff; /* Couleur douce pour l'ambiance */
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Conteneur principal */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Titre principal */
+.category-title {
+  font-size: 2rem;
+  color: #ffffff;
+  background-color: #3b82f6; /* Bleu ludique */
+  padding: 10px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Conteneur des boutons */
+.category-buttons {
+  display: flex; /* Flexbox pour aligner horizontalement */
+  justify-content: center; /* Centre les boutons */
+  align-items: center;
+  gap: 30px; /* Espacement entre les boutons */
+  margin-bottom: 30px;
+  flex-wrap: wrap; /* S'assure que les boutons s'ajustent s'il n'y a pas assez d'espace */
+}
+
+/* Zone de jeu : Canvas */
+#game-container {
+  background-color: #ffffff;
+  border: 5px dashed #8f00ff; /* Bordure en pointillés violets */
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+/* Formulaire pour les lettres */
+.letter-form {
+  margin-top: 20px;
+}
+
+.letter-form label {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.letter-form input {
+  padding: 8px;
+  font-size: 1.2rem;
+  border: 2px solid #333;
+  border-radius: 8px;
+  margin: 10px;
+  text-align: center;
+  width: 60px;
+}
+
+.letter-form button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.letter-form button:hover {
+  background-color: #2563eb; /* Bleu plus foncé */
+  transform: scale(1.05);
+}
+
+body {
+  background-color: #a855f7;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Conteneur des catégories */
+.category-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* Espace entre les boutons */
+  margin-bottom: 20px;
+}
+
+.category-button {
+  background-color: #ffffff;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.category-button:hover {
+  background-color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* Zone de jeu */
+canvas {
+  border: 3px dashed #8f00ff;
+  border-radius: 8px;
+  margin: 20px auto;
+  display: block;
+}
+
+input {
+  padding: 8px;
+  font-size: 1.2rem;
+  border: 2px solid #333;
+  border-radius: 8px;
+  text-align: center;
+}
+
+button {
+  background-color: #ffffff;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+button:hover {
+  background-color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* Nouvelle partie */
+#new-game-container {
+  margin-top: 5px;
+}
+
+form {
+  margin-bottom: 10px; /* Ajout d'un espace après le formulaire */
+}
+
+#new-game-container button {
+  margin-top: 5px; /* Espacement du bouton "Nouvelle Partie" */
+}
