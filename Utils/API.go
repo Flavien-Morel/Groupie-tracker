@@ -1,12 +1,9 @@
-package main
+package utils
 
 import (
 	"encoding/json"
-	"fmt"
 	"io/ioutil"
 	"net/http"
-
-	utils "main.go/Utils"
 )
 
 // Artist structure to map each artist
@@ -16,26 +13,20 @@ type ArtistInfo struct {
 	Profils string `json:"image"`
 }
 
-func main() {
+func API() []ArtistInfo {
 	// Retrieve infos API
 	response, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
-	utils.Error(err, "Erreur lors de la requête HTTP :")
+	Error(err, "Erreur lors de la requête HTTP :")
 	defer response.Body.Close()
 
 	// Retrieving body information in response
 	responseData, err := ioutil.ReadAll(response.Body)
-	utils.Error(err, "Erreur lors de la lecture des données :")
+	Error(err, "Erreur lors de la lecture des données :")
 
 	// Rewriting json information into artistinfo
 	var artistsinfo []ArtistInfo
 	err = json.Unmarshal(responseData, &artistsinfo)
-	utils.Error(err, "Erreur lors du décodage JSON :")
+	Error(err, "Erreur lors du décodage JSON :")
 
-	// 4. Afficher les noms des artistes
-	fmt.Println("Information des Artist :")
-	for _, artistinfo := range artistsinfo {
-		fmt.Println(artistinfo.Name)
-		fmt.Println(artistinfo.Profils)
-		fmt.Println(artistinfo.Date)
-	}
+	return artistsinfo
 }

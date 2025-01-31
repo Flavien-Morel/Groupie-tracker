@@ -1,165 +1,20 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
+    <!--<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css" />
-    <title>Jeu du Pendu</title>
+    <link rel="stylesheet" href="/css/styles.css" /> -->
+    <title>Nique tas mère</title>
   </head>
   <body>
-    {{if .Result}}
     <div class="container">
-      <h1 style="color: #000000">Choisissez une catégorie</h1>
-      <div class="category-container">
-        <form action="/" method="GET">
-          <button type="submit" name="category" value="Fruits" class="category-button">Fruits</button>
-          <button type="submit" name="category" value="Pays" class="category-button">Pays</button>
-          <button type="submit" name="category" value="Animaux" class="category-button">Animaux</button>
-        </form>
-      </div>
-      <div id="letter-container" class="letter-container">
-        <h2>Mot à deviner :</h2>
-        <p>{{.Result}}</p>
-      </div>
-      <p>Nombre de tentatives : 10/{{.Tentative}}</p>
-      <canvas id="canvas" width="200" height="200"></canvas>
-
-      <!-- Affichage des lettres incorrectes -->
-      <div>
-        <h3>Lettres incorrectes :</h3>
-        <p>{{.IncorrectLetters}}</p>
-      </div>
-
-      <!-- Chronomètre -->
-      <div id="timer-container">
-        <h3>Temps restant :</h3>
-        <p id="timer">{{.TimeRemaining}} secondes</p>
-      </div>
-
-      <!-- Système de points -->
-      <div id="score-container">
-        <h3>Votre score :</h3>
-        <p id="score">{{.Score}}</p>
-      </div>
-
-      <!-- Formulaire pour entrer une lettre -->
-      <form action="/" method="GET" id="letter-form">
-        <label for="letter">Entrez une lettre :</label>
-        <input type="text" id="letter" name="letter" required maxlength="1" />
-        <button type="submit" id="submit-button">Envoyer</button>
-      </form>
-
-      <div id="new-game-container">
-        <form action="/" method="GET">
-          <input type="hidden" name="newGame" value="true" />
-          <button type="submit" id="new-game-button">Nouvelle Partie</button>
-        </form>
-      </div>
+        <p>{{.Artist}}</p>
+        <p>{{.Photo}}</p>
+        <p>{{.Date}}</p>
     </div>
-
-    <script>
-      const canvas = document.getElementById("canvas");
-      const ctx = canvas.getContext("2d");
-
-      function drawHangman(stage) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = "#333";
-        ctx.lineWidth = 2;
-
-        if (stage >= 1) {
-          ctx.beginPath();
-          ctx.moveTo(10, 190);
-          ctx.lineTo(190, 190);
-          ctx.stroke();
-        }
-        if (stage >= 2) {
-          ctx.beginPath();
-          ctx.moveTo(50, 190);
-          ctx.lineTo(50, 10);
-          ctx.stroke();
-        }
-        if (stage >= 3) {
-          ctx.beginPath();
-          ctx.moveTo(50, 10);
-          ctx.lineTo(130, 10);
-          ctx.stroke();
-        }
-        if (stage >= 4) {
-          ctx.beginPath();
-          ctx.moveTo(130, 10);
-          ctx.lineTo(130, 30);
-          ctx.stroke();
-        }
-        if (stage >= 5) {
-          ctx.beginPath();
-          ctx.arc(130, 50, 20, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        if (stage >= 6) {
-          ctx.beginPath();
-          ctx.moveTo(130, 70);
-          ctx.lineTo(130, 120);
-          ctx.stroke();
-        }
-        if (stage >= 7) {
-          ctx.beginPath();
-          ctx.moveTo(130, 80);
-          ctx.lineTo(110, 100);
-          ctx.stroke();
-        }
-        if (stage >= 8) {
-          ctx.beginPath();
-          ctx.moveTo(130, 80);
-          ctx.lineTo(150, 100);
-          ctx.stroke();
-        }
-        if (stage >= 9) {
-          ctx.beginPath();
-          ctx.moveTo(130, 120);
-          ctx.lineTo(110, 150);
-          ctx.stroke();
-        }
-        if (stage >= 10) {
-          ctx.beginPath();
-          ctx.moveTo(130, 120);
-          ctx.lineTo(150, 150);
-          ctx.stroke();
-        }
-      }
-
-      const currentStage = parseInt("{{.Hangman}}", 10);
-      drawHangman(currentStage);
-
-      // Chronomètre dynamique
-      let timeRemaining = {{.TimeRemaining}};
-      const timerElement = document.getElementById("timer");
-      const scoreElement = document.getElementById("score");
-      const letterInput = document.getElementById("letter");
-      const submitButton = document.getElementById("submit-button");
-
-      const timerInterval = setInterval(() => {
-        if (timeRemaining > 0) {
-          timeRemaining--;
-          timerElement.textContent = `${timeRemaining} secondes`;
-        } else {
-          clearInterval(timerInterval);
-          timerElement.textContent = "Temps écoulé !";
-          letterInput.disabled = true;
-          submitButton.disabled = true;
-        }
-      }, 1000);
-
-      const resultText = "{{.Result}}";
-      if (resultText.startsWith("Bravo !") || resultText.startsWith("Game Over")) {
-        clearInterval(timerInterval);
-        letterInput.disabled = true;
-        submitButton.disabled = true;
-      }
-    </script>
-    {{end}}
   </body>
 </html>
