@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"html/template"
 	"net/http"
 	"strconv"
@@ -18,19 +17,20 @@ type PageData struct {
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
-
+	// recup info Artist
 	ArtistInfo := utils.API()
-	artistinfo := ArtistInfo[5]
-	// 4. Afficher les noms des artistes
-	fmt.Println("Information des Artist :")
-	//for _, artistinfo := range artistsinfo {
-	data := PageData{
-		Artist: artistinfo.Name,
-		Date:   strconv.Itoa(artistinfo.Date),
-		Photo:  artistinfo.Profils,
+
+	//convert Artist / PageData
+	var data []PageData
+	for _, artist := range ArtistInfo {
+		data = append(data, PageData{
+			Artist: artist.Name,
+			Date:   strconv.Itoa(artist.Date),
+			Photo:  artist.Profils,
+		})
 	}
-	//}
 	tmpl.Execute(w, data)
+
 }
 
 func main() {
