@@ -1,12 +1,19 @@
+/* Styles généraux */
 body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
     background-color: black;
+    color: white;
 }
+
+/* Header */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px;
-    background-color: #FFB6C1;
+    background-color: #FFB6C1; /* Rose pastel */
 }
 
 .logo {
@@ -15,10 +22,8 @@ header {
 }
 
 h1 {
-    flex-grow: 1;
-    text-align: center;
+    color: #000000; /* Noir */
     margin: 0;
-    color: #000000;
 }
 
 .home-button {
@@ -31,19 +36,41 @@ h1 {
 }
 
 .home-button:hover {
-    background-color: #000000; /* Rose pastel plus foncé au survol */
-}
-.diamond-line {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background-color: #f4f4f4;
-    padding: 10px 0;
+    background-color: #000000; /* Noir au survol */
 }
 
-.diamond {
-    width: 20px;
-    height: 20px;
-    background-color: #FFB6C1;
-    transform: rotate(45deg);
+/* Conteneur principal */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.1); /* Fond légèrement transparent */
+    border-radius: 10px; /* Coins arrondis */
+}
+
+/* Titre dans le conteneur */
+h2 {
+    color: #FFB6C1; /* Rose pastel */
+}
+
+/* Image de l'artiste */
+.artist-photo {
+    max-width: 100%;
+    height: auto;
+    border: none; /* Retire les bords blancs */
+    border-radius: 5px; /* Coins arrondis pour un effet esthétique */
+    margin-top: 10px; /* Espacement au-dessus de la photo */
+}
+
+/* Ajout facultatif : ajustement du conteneur pour un fond noir complet */
+.container-dark {
+    background-color: #000; /* Fond noir complet si souhaité */
+}
+.artist-photo {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.artist-photo:hover {
+    opacity: 0.8;
 }

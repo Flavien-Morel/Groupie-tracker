@@ -28,6 +28,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		Artist: artistinfo.Name,
 		Date:   strconv.Itoa(artistinfo.Date),
 		Photo:  artistinfo.Profils,
+		falbum: artistinfo.firstAlbum,
 	}
 	//}
 	tmpl.Execute(w, data)
