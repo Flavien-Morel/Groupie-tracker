@@ -11,9 +11,12 @@ import (
 var tmpl = template.Must(template.ParseFiles("template/index.html"))
 
 type PageData struct {
-	Artist string
-	Date   string
-	Photo  string
+	ID         string
+	Artist     string
+	Date       string
+	Photo      string
+	Members    []string
+	FirstAlbum string
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
@@ -24,9 +27,12 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	var data []PageData
 	for _, artist := range ArtistInfo {
 		data = append(data, PageData{
-			Artist: artist.Name,
-			Date:   strconv.Itoa(artist.Date),
-			Photo:  artist.Profils,
+			ID:         strconv.Itoa(artist.ID),
+			Artist:     artist.Name,
+			Date:       strconv.Itoa(artist.Date),
+			Photo:      artist.Profils,
+			Members:    artist.Members,
+			FirstAlbum: artist.FirstAlbum,
 		})
 	}
 	tmpl.Execute(w, data)
