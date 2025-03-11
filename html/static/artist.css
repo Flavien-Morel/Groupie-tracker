@@ -1,0 +1,120 @@
+/* Styles généraux */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: white;
+    padding-top: 70px; /* Ajustez selon la hauteur de votre header */
+}
+
+/* Styles spécifiques pour la page artiste */
+body.artist-page {
+    padding-top: 100px; /* Augmenté pour laisser plus d'espace en haut */
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #FFB6C1; /* Rose pastel */
+    position: fixed; /* Header fixe */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000; /* Toujours au-dessus du contenu */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Ombre pour un effet de profondeur */
+}
+
+.logo {
+    max-width: 100px;
+    height: auto;
+}
+
+h1 {
+    color: #000000; /* Noir */
+    margin: 0;
+}
+
+.home-button {
+    padding: 8px 40px;
+    background-color: #FFB6C1; /* Rose pastel */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Animation fluide */
+}
+
+.home-button:hover {
+    background-color: #000000; /* Noir au survol */
+    transform: scale(1.05); /* Légère mise en avant au survol */
+}
+
+/* Conteneur principal */
+.container {
+    display: flex;
+    flex-wrap: wrap; /* Permet d'aligner les conteneurs côte à côte */
+    justify-content: flex-start; /* Aligne les conteneurs à gauche */
+    padding: 20px;
+}
+
+/* Conteneur individuel pour chaque artiste */
+.artist-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px; /* Espacement entre les conteneurs verticaux */
+    margin-right: 20px; /* Espacement entre les conteneurs horizontaux */
+    width: calc(33.333% - 20px); /* Chaque conteneur occupe environ un tiers de la largeur (ajustez si nécessaire) */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur totale */
+}
+
+/* Image de l'artiste */
+.artist-photo {
+    width: 150px; /* Taille réduite des images */
+    height: auto; /* Conserve les proportions de l'image */
+    border-radius: 5px; /* Coins arrondis pour un effet esthétique */
+    margin-bottom: 10px; /* Espacement en dessous de la photo */
+    cursor: pointer; /* Curseur pointeur pour indiquer que c'est cliquable */
+    transition: opacity 0.3s ease, transform 0.3s ease; /* Animation fluide au survol */
+}
+
+.artist-photo:hover {
+    opacity: 0.8; /* Effet de transparence au survol */
+    transform: scale(1.02); /* Légère mise en avant au survol */
+}
+
+/* Bouton retour ou autres liens dans la page artiste */
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #FFB6C1; /* Rose pastel */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Animation fluide au survol */
+}
+
+.back-button:hover {
+    background-color: #000000; /* Noir au survol */
+}
+
+/* Conteneur centré pour la page artiste et autres contenus centraux*/
+/* Conteneur centré pour divers contenus */
+.container-centre {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: absolute;
+    top: 30%; /* Remonté pour être plus haut sur la page */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 30px;
+    background-color: #2c2c2c; /* Fond gris */
+    border-radius: 10px;
+    text-align: center;
+}
+

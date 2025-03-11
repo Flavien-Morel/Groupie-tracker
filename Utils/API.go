@@ -8,9 +8,12 @@ import (
 
 // Artist structure to map each artist
 type ArtistInfo struct {
-	Name    string `json:"name"`
-	Date    int    `json:"creationDate"`
-	Profils string `json:"image"`
+	ID         int      `json:"id"`
+	Name       string   `json:"name"`
+	Date       int      `json:"creationDate"`
+	Profils    string   `json:"image"`
+	Members    []string `json:"members"`
+	FirstAlbum string   `json:"firstAlbum"`
 }
 
 func API() []ArtistInfo {

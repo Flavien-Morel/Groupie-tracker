@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/html/static/artist.css">
+    <title>{{.Artist}}</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="/html/static/logo.png" alt="Logo HubSpot" title="Découvrez notre logo !"/>
+        <h1>{{.Artist}}</h1>
+        <a href="/" class="home-button">Retour à l'accueil</a>
+    </header>
+    <div class="container-centre">
+        <h2>Informations détaillées</h2>
+        <p><strong>Nom :</strong> {{.Artist}}</p>
+        <p><strong>Date de création :</strong> {{.Date}}</p>
+        <img src="{{.Photo}}" alt="{{.Artist}}" class="artist-photo">
+        <p><strong>Membres :</strong></p>
+        <ul>
+            {{range .Members}}
+            <li>{{.}}</li>
+            {{end}}
+        </ul>
+        <p><strong>Premier album :</strong> {{.FirstAlbum}}</p>
+    </div>
+</body>
+</html>
