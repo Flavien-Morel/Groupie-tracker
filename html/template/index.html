@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/html/static/style.css">
+    <title>Groupie Tracker</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="/html/static/logo.png" alt="Logo HubSpot" title="Découvrez notre logo !"/>
+        <h1>Groupie Tracker</h1>
+        <form action="/search" method="GET">
+            <input type="text" id="search-box" class="search-box" placeholder="Rechercher un artiste..." name="q">
+            <button type="submit" class="search-button">Rechercher</button>
+        </form>
+        <a href="/" class="home-button">Accueil</a>
+    </header>
+    
+    <div class="container">
+        <h1>Liste des Artistes</h1>
+        {{range .}}
+        <div class="artist-container">
+            <h2>{{.Artist}}</h2>
+            <p><strong>Date de création :</strong> {{.Date}}</p>
+            <!-- Lien vers la page artiste -->
+            <a href="/artist/{{.ID}}">
+                <img src="{{.Photo}}" alt="Photo de {{.Artist}}" class="artist-photo">
+            </a>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

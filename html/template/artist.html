@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/html/static/artist.css">
+    <title>{{.Artist}}</title>
+</head>
+<body>
+    <header>
+        <img class="logo" src="/html/static/logo.png" alt="Logo HubSpot" title="Découvrez notre logo !"/>
+        <h1>{{.Artist}}</h1>
+        <a href="/" class="home-button">Retour à l'accueil</a>
+    </header>
+
+    <div class="container-centre">
+        <div class="artist-detail">
+            
+            <img src="{{.Photo}}" alt="{{.Artist}}" class="artist-photo-detail">
+            <div class="info-box">
+                <h2>Informations détaillées</h2>
+                <div class="info-item">
+                    <span class="label">Date de création :</span>
+                    <span class="value">{{.Date}}</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="label">Membres :</span>
+                    <ul class="members-list">
+                        {{range .Members}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Premier album :</span>
+                    <span class="value">{{.FirstAlbum}}</span>
+                    <span class="label">Localisation des concert :</span>
+                    <ul class="Locations-list">
+                        {{range .Locations}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+
+                    <span class="label">Relation de l'artiste :</span>
+                        <ul class="Relation-list">
+                        {{range .Relation}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+                    <span class="label">Concert de l'artiste :</span>
+                        <ul class="COncert-list">
+                        {{range .ConcertDates}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
