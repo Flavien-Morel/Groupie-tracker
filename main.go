@@ -28,7 +28,7 @@ type PageData struct {
 	Relation     []string
 }
 
-// Fonction pour convertir un artiste en PageData
+// Convert artist in PageData
 func convertToPageData(artist utils.ArtistInfo) PageData {
 	return PageData{
 		ID:           strconv.Itoa(artist.ID),
@@ -45,7 +45,10 @@ func convertToPageData(artist utils.ArtistInfo) PageData {
 
 func handler(w http.ResponseWriter, r *http.Request) {
 
+	//create Tableau Artist html
 	data := make([]PageData, len(artists))
+
+	//seizure value artist
 	for i, artist := range artists {
 		data[i] = convertToPageData(artist)
 	}
@@ -54,8 +57,10 @@ func handler(w http.ResponseWriter, r *http.Request) {
 }
 
 func artistHandler(w http.ResponseWriter, r *http.Request) {
-	id := r.URL.Path[len("/artist/"):]
+	//Recup ID after /artist/
+	id := r.URL.Path[8:]
 
+	//Recup Value artist to wish
 	for _, artist := range artists {
 		if strconv.Itoa(artist.ID) == id {
 			tmplArtist.Execute(w, convertToPageData(artist))
@@ -66,12 +71,14 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func searchHandler(w http.ResponseWriter, r *http.Request) {
+	//Processing and retrieving the entered html value
 	query := strings.TrimSpace(strings.ToLower(r.URL.Query().Get("q")))
 	if query == "" {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 		return
 	}
 
+	//redirects to the artist searched for
 	for _, artist := range artists {
 		if strings.Contains(strings.ToLower(artist.Name), query) {
 			http.Redirect(w, r, "/artist/"+strconv.Itoa(artist.ID), http.StatusFound)
@@ -83,7 +90,10 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+
+	//Recup API
 	artists = utils.API()
+
 	http.Handle("/html/", http.StripPrefix("/html/", http.FileServer(http.Dir("html"))))
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
