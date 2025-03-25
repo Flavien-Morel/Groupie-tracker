@@ -10,8 +10,13 @@
     <header>
         <img class="logo" src="/html/static/logo.png" alt="Logo HubSpot" title="Découvrez notre logo !"/>
         <h1>Groupie Tracker</h1>
+        <form action="/search" method="GET">
+            <input type="text" id="search-box" class="search-box" placeholder="Rechercher un artiste..." name="q">
+            <button type="submit" class="search-button">Rechercher</button>
+        </form>
         <a href="/" class="home-button">Accueil</a>
     </header>
+    
     <div class="container">
         <h1>Liste des Artistes</h1>
         {{range .}}
